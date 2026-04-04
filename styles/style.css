@@ -1,52 +1,175 @@
-*{
-    margin: 0px;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+* {
+  margin: 0px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
 }
-nav{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    font-size: 14px;
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  font-size: 14px;
 }
-.rightNav{
-    display: flex;
-    align-items: center;
+.rightNav {
+  display: flex;
+  align-items: center;
 }
-.rightNav a{
-    font-size: 13px;
-}
-
-nav a{
-    text-decoration: none;
-    color: black;
-    padding-left: 15px;
-}
-nav a:hover{
-    text-decoration: underline;
+.rightNav a {
+  font-size: 13px;
 }
 
-.svgDiv{
-    margin-left:10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
+nav a {
+  text-decoration: none;
+  color: black;
+  padding-left: 15px;
 }
-.svgDiv:hover, .account:hover{
-    background-color: #e2e3e3;
-    border-radius: 50%;
+nav a:hover {
+  text-decoration: underline;
 }
-.account{
-    margin-left: 10px;
-    padding: 6px;
-    text-align: center;
-    width: 42px;
-    height: 42px;
+
+.svgDiv {
+  margin-left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
 }
-.profileImg{
-    border-radius: 50%;
-    width: 100%;
-    height: 100%;
+.svgDiv:hover,
+.account:hover {
+  background-color: #e2e3e3;
+  border-radius: 50%;
+}
+.account {
+  margin-left: 10px;
+  padding: 6px;
+  text-align: center;
+  width: 42px;
+  height: 42px;
+}
+.profileImg {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+.googleAppsContainer {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  box-shadow: 0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+  border-radius: 30px;
+  width: 344px;
+  /* display: none; */
+}
+.appsContainer {
+  padding: 8px;
+  background-color: #e9eef6;
+  border-radius: 30px;
+  max-height: 80vh;
+  overflow: auto;
+  mask-image: linear-gradient(white, white), linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+
+.appsContainer::-webkit-scrollbar-button:single-button {
+  height: 20px; 
+  display: block;
+}
+
+.appsContainer::-webkit-scrollbar-thumb {
+  background-color: #bdc1c6;
+  border-radius: 10px;
+  border: 4px solid transparent; 
+  background-clip: padding-box;
+}
+
+.appsContainer::-webkit-scrollbar {
+  width: 12px; 
+}
+
+.appsContainer::-webkit-scrollbar-thumb {
+  background-color: #bdc1c6;
+  border-radius: 10px;
+  border: 4px solid transparent; 
+  background-clip: padding-box;
+}
+
+.favourites {
+  padding: 8px;
+  background-color: #fffdfd;
+  border-radius: 20px;
+}
+.favoutriesmainheading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.penContainer {
+  background-color: #e9eef6;
+  border-radius: 50%;
+  padding: 10px;
+  text-align: center;
+  width: 50px;
+}
+.favouritesHeading {
+  font-size: 20px;
+  font-weight: 500;
+}
+.favouriteApps,
+.otherApps {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  place-items: center;
+  margin-top: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 8px;
+}
+.iconContainer {
+  height: 72px;
+  width: 72px;
+  text-align: center;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.favouriteApps .iconContainer:hover {
+  background-color: #f8f8f8;
+}
+
+.otherApps .iconContainer:hover {
+  background-color: #d0d7e2;
+}
+.iconImg {
+  height: 36px;
+  width: 36px;
+}
+
+.iconContainer span {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.googleWorkPlaceContainer{
+  margin: 25px;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 25px;
+}
+.googleWorkPlaceContainer:hover{
+  background-color: #f8f8f8;
+  border-color: #f8f8f8;
+}
+.googleWorkPlaceContainer a{
+  text-decoration: none;
+  color: #0b57d0;
+  font-weight: 500;
 }
