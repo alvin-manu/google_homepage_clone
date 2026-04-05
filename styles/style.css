@@ -3,7 +3,7 @@
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
-body{
+body {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -33,6 +33,12 @@ nav a:hover {
   text-decoration: underline;
 }
 
+.rightNavLinks,
+.appsAccountContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .svgDiv {
   margin-left: 10px;
   display: flex;
@@ -194,22 +200,32 @@ main {
   margin-bottom: 20px;
 }
 
-.googleLogoContainer span{
+.googleLogoContainer span {
   font-size: 92px;
   font-family: "Google Sans", sans-serif;
   font-weight: 500;
 }
-.googleLogoContainer span:nth-child(1), .googleLogoContainer span:nth-child(4){
+.googleLogoContainer span:nth-child(1),
+.googleLogoContainer span:nth-child(4) {
   color: #4285f4;
 }
-.googleLogoContainer span:nth-child(2), .googleLogoContainer span:nth-child(6){
+.googleLogoContainer span:nth-child(2),
+.googleLogoContainer span:nth-child(6) {
   color: #ea4335;
 }
-.googleLogoContainer span:nth-child(3){
+.googleLogoContainer span:nth-child(3) {
   color: #fbbc05;
 }
-.googleLogoContainer span:nth-child(5){
+.googleLogoContainer span:nth-child(5) {
   color: #34a853;
+}
+
+.container {
+  padding: 15px;
+}
+
+.languages{
+  padding: 0px 10px;
 }
 
 .uploadFilesBtnContainer {
@@ -236,13 +252,13 @@ main {
   padding: 12px;
   border-radius: 30px;
 }
-.inputContainer:hover{
+.inputContainer:hover {
   box-shadow: 2px 5px 12px 2px rgba(0, 0, 0, 0.1);
 }
 .searchGroupContainer {
   display: flex;
   padding: 0px 10px;
-  gap: 10px;
+  gap: 15px;
   align-items: center;
   justify-content: center;
 }
@@ -252,7 +268,7 @@ main {
   padding: 0px 10px;
   border-radius: 15px;
   border: 2px solid transparent;
-  cursor: pointer;    
+  cursor: pointer;
 }
 .aiModeContainer i {
   margin-right: 5px;
@@ -285,35 +301,34 @@ main {
   border-left-color: red;
   border-right-color: green;
   border-bottom-color: yellow;
-
 }
 
-.suggestionContainer{
+.suggestionContainer {
   padding: 20px;
   display: flex;
   gap: 20px;
 }
-.suggestions{
+.suggestions {
   padding: 10px;
   background-color: #f8f9fa;
   border-radius: 10px;
 }
-.languages{
+.languages {
   margin-top: 20px;
   font-size: small;
+  text-align: center;
 }
-.languages a{
+.languages a {
   text-decoration: none;
   font-size: 13px;
 }
 
-.uploadFilesCOntainer{
+.uploadFilesCOntainer {
   position: relative;
   display: none;
-  
 }
 
-.uploadFilesCOntainer .container{
+.uploadFilesCOntainer .container {
   position: absolute;
   height: 20px;
   width: 20px;
@@ -329,7 +344,8 @@ main {
   flex-direction: column;
   gap: 15px;
 }
-.uploadImage, .uploadFiles{
+.uploadImage,
+.uploadFiles {
   display: flex;
   gap: 10px;
   font-size: 14px;
@@ -350,11 +366,12 @@ footer {
 .footerBottom {
   display: flex;
   justify-content: space-between;
-  padding: 0 15px; 
-  flex-wrap: wrap; 
+  padding: 0 15px;
+  flex-wrap: wrap;
 }
 
-.footerLeft, .footerRight {
+.footerLeft,
+.footerRight {
   display: flex;
   flex-wrap: wrap;
 }
@@ -371,7 +388,59 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
+  nav {
+    padding: 5px;
+    overflow-x: auto;
+  }
+
+  .leftNav {
+    display: none;
+  }
+  .rightNav {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rightNavLinks {
+    flex-direction: row-reverse;
+  }
+  .container{
+    width: 100%;
+  }
+  .googleLogoContainer {
+    margin-bottom: 0px;
+  }
+
+  .googleLogoContainer span {
+    font-size: 54px;
+  }
+
+  .inputContainer textarea {
+    width: 100%;
+  }
+  .searchGroupContainer {
+    flex-direction: row-reverse;
+  }
+  .aiModeContainer {
+    background-color: white;
+    padding: 0px 0px;
+  }
+
+  .aiModeContainer span {
+    display: none;
+  }
+
+  .suggestionContainer {
+    display: none;
+  }
+
   .footerBottom {
+    justify-content: center;
+  }
+  .footerLeft {
+    justify-content: center;
+  }.footerRight {
     justify-content: center;
   }
 }
