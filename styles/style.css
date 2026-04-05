@@ -73,13 +73,12 @@ nav a:hover {
     0 1px 3px rgba(0, 0, 0, 0.3);
   border-radius: 30px;
   width: 344px;
-  display: none;
 }
 .appsContainer {
   padding: 8px;
   background-color: #e9eef6;
   border-radius: 30px;
-  max-height: 80vh;
+  max-height: 77vh;
   overflow: auto;
   mask-image: linear-gradient(white, white), linear-gradient(white, white);
   mask-clip: padding-box, border-box;
@@ -311,7 +310,12 @@ main {
 .suggestions {
   padding: 10px;
   background-color: #f8f9fa;
+  border:1px solid white;
   border-radius: 10px;
+}
+.suggestions:hover{
+  cursor: pointer;
+  border-color: #d1d3d4;
 }
 .languages {
   margin-top: 20px;
@@ -325,6 +329,9 @@ main {
 
 .uploadFilesCOntainer {
   position: relative;
+}
+
+.uploadDisplay{
   display: none;
 }
 
@@ -404,6 +411,12 @@ footer a:hover {
   }
   .rightNavLinks {
     flex-direction: row-reverse;
+  }
+  .googleAppsContainer{
+    right: 15px;
+  }
+  .appsContainer{
+    max-height: 87vh;
   }
   .container{
     width: 100%;
