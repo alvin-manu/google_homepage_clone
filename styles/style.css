@@ -3,6 +3,12 @@
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
+body{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 nav {
   display: flex;
   justify-content: space-between;
@@ -56,10 +62,12 @@ nav a:hover {
   position: absolute;
   top: 60px;
   right: 50px;
-  box-shadow: 0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+  box-shadow:
+    0 4px 8px 3px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.3);
   border-radius: 30px;
   width: 344px;
-  /* display: none; */
+  display: none;
 }
 .appsContainer {
   padding: 8px;
@@ -73,25 +81,25 @@ nav a:hover {
 }
 
 .appsContainer::-webkit-scrollbar-button:single-button {
-  height: 20px; 
+  height: 20px;
   display: block;
 }
 
 .appsContainer::-webkit-scrollbar-thumb {
   background-color: #bdc1c6;
   border-radius: 10px;
-  border: 4px solid transparent; 
+  border: 4px solid transparent;
   background-clip: padding-box;
 }
 
 .appsContainer::-webkit-scrollbar {
-  width: 12px; 
+  width: 12px;
 }
 
 .appsContainer::-webkit-scrollbar-thumb {
   background-color: #bdc1c6;
   border-radius: 10px;
-  border: 4px solid transparent; 
+  border: 4px solid transparent;
   background-clip: padding-box;
 }
 
@@ -157,19 +165,170 @@ nav a:hover {
   margin-top: 6px;
 }
 
-.googleWorkPlaceContainer{
+.googleWorkPlaceContainer {
   margin: 25px;
   text-align: center;
   padding: 10px;
   border: 1px solid black;
   border-radius: 25px;
 }
-.googleWorkPlaceContainer:hover{
+.googleWorkPlaceContainer:hover {
   background-color: #f8f8f8;
   border-color: #f8f8f8;
 }
-.googleWorkPlaceContainer a{
+.googleWorkPlaceContainer a {
   text-decoration: none;
   color: #0b57d0;
   font-weight: 500;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  height: auto;
+}
+.googleLogoContainer {
+  margin-bottom: 20px;
+}
+
+.googleLogoContainer span{
+  font-size: 92px;
+  font-family: "Google Sans", sans-serif;
+  font-weight: 500;
+}
+.googleLogoContainer span:nth-child(1), .googleLogoContainer span:nth-child(4){
+  color: #4285f4;
+}
+.googleLogoContainer span:nth-child(2), .googleLogoContainer span:nth-child(6){
+  color: #ea4335;
+}
+.googleLogoContainer span:nth-child(3){
+  color: #fbbc05;
+}
+.googleLogoContainer span:nth-child(5){
+  color: #34a853;
+}
+
+.uploadFilesBtnContainer {
+  padding: 5px;
+  text-align: center;
+  align-content: center;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.uploadFilesBtnContainer i {
+  align-self: center;
+}
+
+.uploadFilesBtnContainer:hover {
+  background-color: #eeeded;
+}
+
+.inputContainer {
+  display: flex;
+  max-width: 750px;
+  border: 1px solid #dadce0;
+  box-shadow: 0px 3px 10px 0px rgba(31, 31, 31, 0.08);
+  width: 100%;
+  padding: 15px;
+  border-radius: 30px;
+}
+.inputContainer:hover{
+  box-shadow: 2px 5px 12px 2px rgba(0, 0, 0, 0.1);
+}
+.searchGroupContainer {
+  display: flex;
+  padding: 0px 10px;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.aiModeContainer {
+  align-content: center;
+  background-color: #f3f5f5;
+  padding: 0px 10px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  cursor: pointer;    
+}
+.aiModeContainer i {
+  margin-right: 5px;
+  font-size: 15px;
+}
+.inputContainer textarea {
+  border: 0px;
+}
+.inputContainer textarea {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  width: 360px;
+  resize: none;
+  font-family: "Roboto", Arial, sans-serif;
+  line-height: 1.5;
+  color: #3c4043;
+  overflow: hidden;
+}
+.textareaWrapper {
+  background-color: #fff;
+}
+
+.aiModeContainer:hover {
+  border: 2px solid;
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.5);
+  filter: grayscale(0%);
+  opacity: 1;
+  border-top-color: #0b57d0;
+  border-left-color: red;
+  border-right-color: green;
+  border-bottom-color: yellow;
+
+}
+
+.suggestionContainer{
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+}
+.suggestions{
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+}
+.languages{
+  margin-top: 20px;
+  font-size: small;
+}
+.languages a{
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.uploadFilesCOntainer{
+  position: relative;
+  
+}
+
+.uploadFilesCOntainer .container{
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  top: 23px;
+  left: 0;
+  width: 160px;
+  height: 80px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 2px 5px 12px 2px rgba(0, 0, 0, 0.1);
+  background-color: #ffff;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.uploadImage, .uploadFiles{
+  display: flex;
+  gap: 10px;
 }
