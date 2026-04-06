@@ -45,10 +45,10 @@
                             <path
                                 d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z">
                             </path>
-    
+
                         </svg>
                     </div>
-    
+
                     <div class="account">
                         <img class="profileImg" src="assets/profile.png" alt="user profile image">
                     </div>
@@ -239,34 +239,47 @@
         </div>
         <!-- google Search Interface -->
         <div class="container">
-            <div class="inputContainer">
-                <!-- File Upload Container -->
-                <div class="uploadFilesBtnContainer" title="Upload Files or Imgaes">
-                    <i class="fa-solid fa-plus" id="uploadIcon"></i>
-                    <div class="uploadFilesCOntainer uploadDisplay" id="uploadContainer">
-                        <div class="container">
-                            <div class="uploadImage">
-                                <i class="fa-regular fa-image"></i> <span>Uplaod Image</span>
-                            </div>
-                            <div class="uploadFiles">
-                                <i class="fa-solid fa-paperclip"></i> <span>Upload Files</span>
+            <div class="searchWrapper">
+
+                <div class="inputContainer">
+                    <!-- File Upload Container -->
+                    <div class="uploadFilesBtnContainer" title="Upload Files or Imgaes">
+                        <i class="fa-solid fa-plus" id="uploadIcon"></i>
+                        <div class="uploadFilesCOntainer uploadDisplay" id="uploadContainer">
+                            <div class="container">
+                                <div class="uploadImage">
+                                    <i class="fa-regular fa-image"></i> <span>Uplaod Image</span>
+                                </div>
+                                <div class="uploadFiles">
+                                    <i class="fa-solid fa-paperclip"></i> <span>Upload Files</span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- search input container -->
-                <textarea name="" id="" rows="1" maxlength="2048"></textarea>
-
-                <div class="searchGroupContainer">
-                    <div class="searchByVoice"><i class="fa-solid fa-microphone" title="Search by voice"></i></div>
-                    <div class="searchByImage"><i class="fa-regular fa-camera" title="Search by Image"></i></div>
-                    <!-- google AI mode -->
-                    <div class="aiModeContainer">
-                        <i class="fa-solid fa-magnifying-glass"></i> <span>Ai Mode</span>
+    
+                    <!-- search input container -->
+                    <textarea name="" id="searchInput" rows="1" maxlength="2048"></textarea>
+    
+                    <div class="searchGroupContainer">
+                        <div class="searchByVoice"><i class="fa-solid fa-microphone" title="Search by voice"></i></div>
+                        <div class="searchByImage"><i class="fa-regular fa-camera" title="Search by Image"></i></div>
+                        <!-- google AI mode -->
+                        <div class="aiModeContainer">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span>Ai Mode</span>
+                        </div>
                     </div>
+    
                 </div>
-
+                 <div id="suggestionsBox" class="historycontainer hidden">
+                        <div class="historyHeader">
+                            <span>Recent searches</span>
+                            <div class="historyActions">
+                                <span id="clearHistory">Clear all</span>
+                            </div>
+                        </div>
+                        <div id="historyList">
+                        </div>
+                    </div>
             </div>
         </div>
 
@@ -298,7 +311,7 @@
     </main>
 
     <!-- footer -->
-    <footer >
+    <footer>
         <div class="footerTop">
             <span>India</span>
         </div>

@@ -66,6 +66,7 @@ nav a:hover {
 
 .googleAppsContainer {
   position: absolute;
+  z-index: 100;
   top: 60px;
   right: 50px;
   box-shadow:
@@ -242,18 +243,75 @@ main {
   background-color: #eeeded;
 }
 
-.inputContainer {
-  display: flex;
+.searchWrapper {
   max-width: 950px;
   border: 1px solid #dadce0;
   box-shadow: 0px 3px 10px 0px rgba(31, 31, 31, 0.08);
   width: 100%;
-  padding: 12px;
   border-radius: 30px;
+  position: relative;
 }
-.inputContainer:hover {
+
+.searchWrapper.active {
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 4px 6px rgba(32, 33, 36, 0.28);
+  border-bottom: none; 
+}
+
+
+.inputContainer{
+  display: flex;
+  padding: 12px;
+}
+
+.searchWrapper:hover {
   box-shadow: 2px 5px 12px 2px rgba(0, 0, 0, 0.1);
 }
+
+
+.historycontainer {
+    background: white;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 6px rgba(32, 33, 36, 0.28);
+    border-top: 1px solid #e8eaed;
+    width: 100%;
+    position: absolute; 
+    z-index: 100;
+}
+
+.hidden { display: none; }
+
+.historyHeader {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #70757a;
+}
+
+.historyItem {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.historyItem:hover {
+    background-color: #f8f9fa;
+}
+
+.historyItem i {
+    color: #9aa0a6;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.historyActions span {
+    color: #1a73e8;
+    cursor: pointer;
+}
+
 .searchGroupContainer {
   display: flex;
   padding: 0px 10px;
@@ -459,3 +517,4 @@ footer a:hover {
     justify-content: center;
   }
 }
+
