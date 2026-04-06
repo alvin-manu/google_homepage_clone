@@ -394,6 +394,8 @@ footer a:hover {
   text-decoration: underline;
 }
 
+/* responsive for tablet and mobile */
+
 @media (max-width: 768px) {
   nav {
     padding: 5px;
