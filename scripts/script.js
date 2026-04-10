@@ -1,7 +1,5 @@
 const googleAppsSvg = document.getElementById("googleAppsSvg")
 const googleApps = document.getElementById("googleApps")
-const uploadContainer = document.getElementById("uploadContainer")
-
 const searchInput = document.getElementById('searchInput');
 const suggestionsBox = document.getElementById('suggestionsBox');
 const historyList = document.getElementById('historyList');
@@ -9,10 +7,17 @@ const clearHistoryBtn = document.getElementById('clearHistory');
 const wrapper = document.querySelector('.searchWrapper');
 let history = JSON.parse(localStorage.getItem('googleSearchHistory')) || [];
 
-
+// account section
 const trigger = document.getElementById('accountTrigger');
 const popover = document.getElementById('accountPopover');
 const closeBtn = document.getElementById('closePopover');
+
+// settings section for theme
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsPopover = document.getElementById('settingsPopover');
+const themeToggle = document.getElementById('themeToggle');
+const themeStatus = document.getElementById('themeStatus');
+const themeIcon = document.getElementById('themeIcon');
 
 
 googleAppsSvg.addEventListener("click", () => {
@@ -83,10 +88,6 @@ document.addEventListener('click', (e) => {
         suggestionsBox.classList.add('hidden');
         document.querySelector('.searchWrapper').classList.remove('active');
     }
-
-    if (!e.target.closest('.uploadFilesBtnContainer')) {
-        uploadContainer.classList.add('uploadDisplay');
-    }
 });
 
 // Toggle menu
@@ -103,5 +104,48 @@ closeBtn.addEventListener('click', () => {
 document.addEventListener('click', (e) => {
     if (!popover.contains(e.target) && e.target !== trigger) {
         popover.classList.add('accountSectionhidden');
+    }
+});
+
+
+
+
+// 1. Toggle Settings Popover
+settingsBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    settingsPopover.classList.toggle('settingsDisplay');
+});
+
+// 2. Dark Theme Logic
+themeToggle.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('darkMode');
+    
+    // Update Text and Icon
+    if (isDark) {
+        themeStatus.textContent = "On";
+        themeIcon.className = "fa-solid fa-moon";
+        localStorage.setItem('theme', 'dark');
+    } else {
+        themeStatus.textContent = "Off";
+        themeIcon.className = "fa-solid fa-sun";
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+// 3. Close popover when clicking outside
+document.addEventListener('click', (e) => {
+    if (!settingsPopover.contains(e.target) && e.target !== settingsBtn) {
+        settingsPopover.classList.remove('settingsDisplay');
+    }
+});
+
+// 4. Load saved theme preference on page load
+window.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('darkMode');
+        themeStatus.textContent = "On";
+        themeIcon.className = "fa-solid fa-moon";
     }
 });

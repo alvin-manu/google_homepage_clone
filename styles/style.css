@@ -1,13 +1,54 @@
+:root {
+    --bg-color: #ffffff;
+    --footer-bg: #f2f2f2;
+    --text-color: #000000;
+    --text-dim:#000000;
+    --popover-bg: #ffffff;
+    --item-hover: #e2e3e3;
+    --border-color: #dadce0;
+    --app-container-bg:#e9eef6;
+    --favourite-container-bg:#fffdfd;
+    --suggestion-container-bg:#f8f9fa;
+    --history-container-bg: #ffffff;
+    --link-color:#3f0dab;
+    --input-bg-color:#ffffff;
+}
+/*  */
 * {
   margin: 0px;
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body.darkMode {
+    --bg-color: #202124;
+    --footer-bg: #1b1a1a;
+    --text-color: #ffffff;
+    --text-dim:#ecebeb;
+    --popover-bg: #303134;
+    --item-hover: #2f2f2f;
+    --border-color: #3c4043;
+    --app-container-bg:#282a2c;
+    --favourite-container-bg:#1b1b1b;
+    --suggestion-container-bg:#282a2c;
+    --history-container-bg: #282a2c;
+    --link-color:#99c3ff;
+    --input-bg-color:#4d5156;
+
+}
+
 body {
+  background-color: var(--bg-color);
   height: 100%;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+i{
+  color: var(--text-color);
+}
+.gb_F, .gb_E{
+  fill: var(--text-color);
 }
 nav {
   display: flex;
@@ -26,7 +67,7 @@ nav {
 
 nav a {
   text-decoration: none;
-  color: black;
+  color: var(--text-color);
   padding-left: 15px;
 }
 nav a:hover {
@@ -48,7 +89,7 @@ nav a:hover {
 }
 .svgDiv:hover,
 .account:hover {
-  background-color: #e2e3e3;
+  background-color: var(--item-hover) ;
   border-radius: 50%;
 }
 .account {
@@ -77,7 +118,7 @@ nav a:hover {
 }
 .appsContainer {
   padding: 8px;
-  background-color: #e9eef6;
+  background-color: var(--app-container-bg);
   border-radius: 30px;
   max-height: 77vh;
   overflow: auto;
@@ -111,8 +152,9 @@ nav a:hover {
 
 .favourites {
   padding: 8px;
-  background-color: #fffdfd;
+  background-color: var(--favourite-container-bg);
   border-radius: 20px;
+  color: var(--text-color);
 }
 .favoutriesmainheading {
   display: flex;
@@ -122,7 +164,7 @@ nav a:hover {
 }
 
 .penContainer {
-  background-color: #e9eef6;
+  background-color: var(--app-container-bg);
   border-radius: 50%;
   padding: 10px;
   text-align: center;
@@ -134,6 +176,7 @@ nav a:hover {
 }
 .favouriteApps,
 .otherApps {
+  color: var(--text-color);
   display: grid;
   align-items: center;
   justify-content: center;
@@ -158,8 +201,16 @@ nav a:hover {
   background-color: #f8f8f8;
 }
 
+body.darkMode .favouriteApps .iconContainer:hover{
+  background-color: #2f2e2e;
+}
+
 .otherApps .iconContainer:hover {
   background-color: #d0d7e2;
+}
+
+body.darkMode .otherApps .iconContainer:hover{
+  background-color: #373837;
 }
 .iconImg {
   height: 36px;
@@ -175,17 +226,24 @@ nav a:hover {
   margin: 25px;
   text-align: center;
   padding: 10px;
-  border: 1px solid black;
+  border: 1px solid var(--text-color);
   border-radius: 25px;
 }
 .googleWorkPlaceContainer:hover {
   background-color: #f8f8f8;
   border-color: #f8f8f8;
 }
+body.darkMode .googleWorkPlaceContainer:hover{
+  background-color: rgb(59, 58, 58);
+}
+
 .googleWorkPlaceContainer a {
   text-decoration: none;
   color: #0b57d0;
   font-weight: 500;
+}
+body.darkMode .googleWorkPlaceContainer a{
+  color: #3173dc;
 }
 
 main {
@@ -219,6 +277,10 @@ main {
 .googleLogoContainer span:nth-child(5) {
   color: #34a853;
 }
+/* dark mode for google */
+body.darkMode .googleLogoContainer span{
+  color: white;
+}
 
 .container {
   padding: 15px;
@@ -240,16 +302,17 @@ main {
 }
 
 .uploadFilesBtnContainer:hover {
-  background-color: #eeeded;
+  background-color: var(--border-color);
 }
 
 .searchWrapper {
   max-width: 950px;
-  border: 1px solid #dadce0;
+  border: 1px solid var(--bg-color);
   box-shadow: 0px 3px 10px 0px rgba(31, 31, 31, 0.08);
   width: 100%;
   border-radius: 30px;
   position: relative;
+  background-color: var(--input-bg-color);
 }
 
 .searchWrapper.active {
@@ -268,7 +331,8 @@ main {
 }
 
 .historycontainer {
-  background: white;
+  background: var(--history-container-bg);
+  color: var(--text-color);
   border-radius: 0 0 24px 24px;
   box-shadow: 0 4px 6px rgba(32, 33, 36, 0.28);
   border-top: 1px solid #e8eaed;
@@ -322,19 +386,24 @@ main {
 .aiModeContainer {
   align-content: center;
   background-color: #f3f5f5;
-  padding: 0px 10px;
+  padding: 5px;
   border-radius: 15px;
-  border: 2px solid transparent;
+  border: 1px solid #f3f5f5;
   cursor: pointer;
+  color: var(--text-color);
 }
+body.darkMode .aiModeContainer{
+  background: transparent;
+}
+
 .aiModeContainer i {
   margin-right: 5px;
   font-size: 15px;
 }
+
 .inputContainer textarea {
-  border: 0px;
-}
-.inputContainer textarea {
+  background-color: transparent;
+  color: var(--text-color);
   border: none;
   outline: none;
   font-size: 16px;
@@ -342,15 +411,20 @@ main {
   resize: none;
   font-family: "Roboto", Arial, sans-serif;
   line-height: 1.5;
-  color: #3c4043;
   overflow: hidden;
 }
+
+body.darkMode .searchWrapper:focus-within {
+    background-color: #282a2c;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+}
+
 .textareaWrapper {
   background-color: #fff;
 }
 
 .aiModeContainer:hover {
-  border: 2px solid;
+  border: 1px solid;
   box-shadow: 0 0 15px rgba(66, 133, 244, 0.5);
   filter: grayscale(0%);
   opacity: 1;
@@ -366,21 +440,25 @@ main {
   gap: 20px;
 }
 .suggestions {
+  color: var(--text-color);
+  font-size: 14px;
   padding: 10px;
-  background-color: #f8f9fa;
-  border: 1px solid white;
+  background-color: var(--suggestion-container-bg);
+  border: 1px solid var(--bg-color);
   border-radius: 10px;
 }
 .suggestions:hover {
   cursor: pointer;
-  border-color: #d1d3d4;
+  border-color: var(--border-color);
 }
 .languages {
   margin-top: 20px;
   font-size: small;
   text-align: center;
+  color: var(--text-dim);
 }
 .languages a {
+  color: var(--link-color);
   text-decoration: none;
   font-size: 13px;
 }
@@ -392,7 +470,6 @@ main {
 .uploadsSection{
   visibility: hidden;
 }
-
 
  .uploadBtn{
   background: transparent;
@@ -413,7 +490,8 @@ main {
   padding: 12px;
   border-radius: 10px;
   box-shadow: 2px 5px 12px 2px rgba(0, 0, 0, 0.1);
-  background-color: #ffff;
+  background-color: var(--input-bg-color);
+  color: var(--text-color);
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -431,7 +509,8 @@ main {
 }
 
 footer {
-  background-color: #f2f2f2;
+  background-color:var(--footer-bg);
+  color: var(--text-dim);
   font-family: Arial, sans-serif;
   font-size: 14px;
   width: 100%;
@@ -459,6 +538,7 @@ footer a {
   text-decoration: none;
   padding: 15px;
   color: black;
+  color: var(--text-dim);
   display: inline-block;
 }
 
@@ -469,11 +549,12 @@ footer a:hover {
 /* account popover */
 
 .accountPopover {
+  color: var(--text-color);
   position: absolute;
   top: 60px;
   right: 10px;
   width: 400px;
-  background-color: #e9eef6;
+  background-color: var(--app-container-bg);
   border-radius: 28px;
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.2),
@@ -493,7 +574,6 @@ footer a:hover {
 
 .userEmail {
   font-size: 14px;
-  color: #444746;
 }
 
 .closeBtn {
@@ -556,7 +636,7 @@ footer a:hover {
 
 /* Menu Items */
 .menuItem {
-  background: white;
+  background: var(--bg-color);
   display: flex;
   align-items: center;
   padding: 18px 20px;
@@ -568,6 +648,11 @@ footer a:hover {
 .menuItem:hover {
   background-color: #d6d7d7;
 }
+
+body.darkMode .menuItem:hover {
+  background-color: #303131;
+}
+
 .topRounded {
   border-radius: 24px 24px 4px 4px;
 }
@@ -585,7 +670,7 @@ footer a:hover {
 
 .menuItem i {
   font-size: 20px;
-  color: #444746;
+  color: var(--text-color);
   margin-right: 16px;
 }
 .statusText {
@@ -602,7 +687,7 @@ footer a:hover {
 }
 
 .gridItem {
-  background: white;
+  background: var(--bg-color);
   padding: 18px;
   display: flex;
   align-items: center;
@@ -624,7 +709,7 @@ footer a:hover {
 .popoverFooter {
   text-align: center;
   font-size: 12px;
-  color: #444746;
+  color: var(--text-color);
   padding-top: 10px;
 }
 .popoverFooter a {
@@ -649,7 +734,7 @@ footer a:hover {
   position: absolute;
   bottom: 0;
   right: 0;
-  background: white;
+  background: var(--bg-color);
   border-radius: 50%;
   padding: 5px;
   font-size: 12px;
@@ -657,6 +742,56 @@ footer a:hover {
 }
 .accountSectionhidden {
   display: none;
+}
+
+/* settings css on footer */
+
+.settingsWrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.settingsPopover {
+    position: absolute;
+    bottom: 45px; /* Sits above the footer */
+    right: 0;
+    width: 170px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.15);
+    display: none; /* Hidden by default */
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Toggle Class */
+.settingsPopover.settingsDisplay {
+    display: block;
+}
+
+.settingsItem {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    text-align: left;
+}
+
+.settingsItem:hover {
+    background-color: var(--popover-bg);
+}
+
+.themeToggleSection {
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.themeToggleSection:hover {
+    background-color:var(--popover-bg);
 }
 
 /* responsive for tablet and mobile */
@@ -703,8 +838,9 @@ footer a:hover {
     flex-direction: row-reverse;
   }
   .aiModeContainer {
-    background-color: white;
+    background: none;
     padding: 0px 0px;
+    border: none;
   }
 
   .aiModeContainer span {
@@ -738,4 +874,5 @@ footer a:hover {
     padding: 0;
   }
 }
+
 

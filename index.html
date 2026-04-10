@@ -402,7 +402,25 @@
             <div class="footerRight">
                 <a href="#">Privacy</a>
                 <a href="#">Terms</a>
-                <a href="#">Settings</a>
+                <!-- <a href="#">Settings</a> -->
+                <div class="settingsWrapper">
+                    <a href="#" id="settingsBtn">Settings</a>
+
+                    <div class="settingsPopover" id="settingsPopover">
+                        <div class="settingsList">
+                            <a href="#" class="settingsItem">Search settings</a>
+                            <a href="#" class="settingsItem">Advanced search</a>
+                            <a href="#" class="settingsItem">Your data in Search</a>
+                            <a href="#" class="settingsItem">Search history</a>
+                            <a href="#" class="settingsItem">Search help</a>
+                            <a href="#" class="settingsItem">Send feedback</a>
+                        </div>
+                        <div class="themeToggleSection" id="themeToggle">
+                            <span>Dark theme: <span id="themeStatus">Off</span></span>
+                            <i class="fa-solid fa-sun" id="themeIcon"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>
