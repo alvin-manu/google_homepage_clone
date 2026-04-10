@@ -10,6 +10,11 @@ const wrapper = document.querySelector('.searchWrapper');
 let history = JSON.parse(localStorage.getItem('googleSearchHistory')) || [];
 
 
+const trigger = document.getElementById('accountTrigger');
+const popover = document.getElementById('accountPopover');
+const closeBtn = document.getElementById('closePopover');
+
+
 googleAppsSvg.addEventListener("click", () => {
     if (googleApps.style.display === "none") {
         googleApps.style.display = "block";
@@ -85,5 +90,22 @@ document.addEventListener('click', (e) => {
 
     if (!e.target.closest('.uploadFilesBtnContainer')) {
         uploadContainer.classList.add('uploadDisplay');
+    }
+});
+
+// Toggle menu
+trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    popover.classList.toggle('accountSectionhidden');
+});
+
+closeBtn.addEventListener('click', () => {
+    popover.classList.add('accountSectionhidden');
+});
+
+// Close when clicking outside
+document.addEventListener('click', (e) => {
+    if (!popover.contains(e.target) && e.target !== trigger) {
+        popover.classList.add('accountSectionhidden');
     }
 });

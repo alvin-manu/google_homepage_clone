@@ -49,7 +49,7 @@
                         </svg>
                     </div>
 
-                    <div class="account">
+                    <div class="account" id="accountTrigger">
                         <img class="profileImg" src="assets/profile.png" alt="user profile image">
                     </div>
                 </div>
@@ -231,6 +231,80 @@
             </div>
 
         </div>
+
+
+        <!-- account popover -->
+        <div class="accountPopover accountSectionhidden" id="accountPopover">
+            <div class="popoverHeader">
+                <span class="userEmail">alvinmanuwilson@gmail.com</span>
+            </div>
+            <button class="closeBtn" id="closePopover"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="popoverScrollArea">
+                <div class="profileCard">
+                    <div class="profileLargeCircle">
+                        <img src="assets/profile.png" alt="Alvin" width="100%" height="100%">
+                        <div class="cameraIcon"><i class="fa-solid fa-camera"></i></div>
+                    </div>
+                    <h2 class="welcomeText">Hi, Alvin manu!</h2>
+                    <button class="manageAccountBtn">Manage your Google Account</button>
+                </div>
+
+                <p class="sectionLabel">More from Google Search</p>
+
+                <div class="menuGroup">
+                    <div class="menuItem topRounded">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span class="menuText">Search history</span>
+                        <span class="statusText">Saving</span>
+                    </div>
+                    <div class="menuItem bottomRounded">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span class="menuText">Delete last 30 minutes</span>
+                    </div>
+                </div>
+
+                <div class="menuItem pillRoundShape">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span class="menuText">Saves and Collections</span>
+                </div>
+
+                <div class="menuItem topRounded">
+                    <i class="fa-brands fa-searchengin"></i>
+                    <span class="menuText">Search personalisation</span>
+                </div>
+
+                <div class="menuItem pillShape">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="menuText">SafeSearch</span>
+                    <span class="statusText">Blurring on</span>
+                </div>
+
+                <div class="menuItem pillShape">
+                    <i class="fa-solid fa-globe"></i>
+                    <span class="menuText">Language</span>
+                    <span class="statusText">English</span>
+                </div>
+
+                <div class="settingsGrid">
+                    <div class="gridItem left menuItem">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>More settings</span>
+                    </div>
+                    <div class="gridItem right menuItem">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>Help</span>
+                    </div>
+                </div>
+
+                <div class="popoverFooter">
+                    <a href="#">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
     </header>
     <main>
         <!-- Google logo container -->
@@ -248,7 +322,7 @@
                         <div class="uploadFilesCOntainer uploadDisplay" id="uploadContainer">
                             <div class="container">
                                 <div class="uploadImage">
-                                    <i class="fa-regular fa-image"></i> <span>Uplaod Image</span>
+                                    <i class="fa-regular fa-image"></i> <span>Upload Image</span>
                                 </div>
                                 <div class="uploadFiles">
                                     <i class="fa-solid fa-paperclip"></i> <span>Upload Files</span>
@@ -256,10 +330,10 @@
                             </div>
                         </div>
                     </div>
-    
+
                     <!-- search input container -->
                     <textarea name="" id="searchInput" rows="1" maxlength="2048"></textarea>
-    
+
                     <div class="searchGroupContainer">
                         <div class="searchByVoice"><i class="fa-solid fa-microphone" title="Search by voice"></i></div>
                         <div class="searchByImage"><i class="fa-regular fa-camera" title="Search by Image"></i></div>
@@ -268,18 +342,18 @@
                             <i class="fa-solid fa-magnifying-glass"></i> <span>Ai Mode</span>
                         </div>
                     </div>
-    
+
                 </div>
-                 <div id="suggestionsBox" class="historycontainer hidden">
-                        <div class="historyHeader">
-                            <span>Recent searches</span>
-                            <div class="historyActions">
-                                <span id="clearHistory">Clear all</span>
-                            </div>
-                        </div>
-                        <div id="historyList">
+                <div id="suggestionsBox" class="historycontainer hidden">
+                    <div class="historyHeader">
+                        <span>Recent searches</span>
+                        <div class="historyActions">
+                            <span id="clearHistory">Clear all</span>
                         </div>
                     </div>
+                    <div id="historyList">
+                    </div>
+                </div>
             </div>
         </div>
 
