@@ -1,7 +1,7 @@
 const googleAppsSvg = document.getElementById("googleAppsSvg")
 const googleApps = document.getElementById("googleApps")
 const uploadContainer = document.getElementById("uploadContainer")
-const uploadIcon = document.getElementById("uploadIcon")
+
 const searchInput = document.getElementById('searchInput');
 const suggestionsBox = document.getElementById('suggestionsBox');
 const historyList = document.getElementById('historyList');
@@ -21,10 +21,6 @@ googleAppsSvg.addEventListener("click", () => {
     } else {
         googleApps.style.display = "none";
     }
-})
-
-uploadIcon.addEventListener("click", () => {
-    uploadContainer.classList.toggle("uploadDisplay")
 })
 
 const displayHistory = () => {
