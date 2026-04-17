@@ -362,7 +362,7 @@ body.darkMode .googleLogoContainer span{
 }
 
 .historyItem:hover {
-  background-color: #f8f9fa;
+  background-color: var(--border-color);
 }
 
 .historyItem i {
@@ -388,18 +388,38 @@ body.darkMode .googleLogoContainer span{
   background-color: #f3f5f5;
   padding: 5px;
   border-radius: 15px;
-  border: 1px solid #f3f5f5;
+  border: 2px solid transparent;
   cursor: pointer;
   color: var(--text-color);
 }
 body.darkMode .aiModeContainer{
   background: transparent;
+   border: 1px solid white;
+}
+body.darkMode .aiModeContainer:hover{
+  border: 1px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 
+              0 0 10px rgba(66, 133, 244, 0.2);
 }
 
 .aiModeContainer i {
   margin-right: 5px;
   font-size: 15px;
 }
+
+.aiModeContainer:hover {
+  background-clip: padding-box; 
+  border: 2px solid transparent;
+  /* This creates the gradient border effect */
+  background-image: linear-gradient(white, white), 
+                    linear-gradient(to right, #4285f4, #9b72cb, #d96570, #f4af40, #34a853);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  /* The soft glow effect */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 
+              0 0 10px rgba(66, 133, 244, 0.2);
+}
+
 
 .inputContainer textarea {
   background-color: transparent;
@@ -423,16 +443,6 @@ body.darkMode .searchWrapper:focus-within {
   background-color: #fff;
 }
 
-.aiModeContainer:hover {
-  border: 1px solid;
-  box-shadow: 0 0 15px rgba(66, 133, 244, 0.5);
-  filter: grayscale(0%);
-  opacity: 1;
-  border-top-color: #0b57d0;
-  border-left-color: red;
-  border-right-color: green;
-  border-bottom-color: yellow;
-}
 
 .suggestionContainer {
   padding: 20px;
@@ -845,6 +855,10 @@ body.darkMode .menuItem:hover {
 
   .aiModeContainer span {
     display: none;
+  }
+  .aiModeContainer:hover{
+    background: none;
+    box-shadow: none;
   }
 
   .suggestionContainer {
